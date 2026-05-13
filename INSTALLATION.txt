@@ -1,0 +1,242 @@
+================================================================================
+SISTEM DASHBOARD KOPERASI - PANDUAN INSTALASI
+================================================================================
+
+PERSYARATAN SISTEM:
+- PHP 7.0+
+- MySQL/MariaDB 5.5+
+- Web Server (Apache, Nginx)
+- PHPMyAdmin (untuk GUI database management)
+- Browser modern
+
+================================================================================
+LANGKAH INSTALASI CEPAT (10 MENIT)
+================================================================================
+
+LANGKAH 1: IMPORT DATABASE
+--------------------------
+1. Buka PHPMyAdmin: http://localhost/phpmyadmin
+2. Login dengan username: root (password kosong)
+3. Klik tab "Import"
+4. Pilih file: database/koperasi.sql
+5. Klik "Go"
+6. Tunggu sampai selesai (biasanya 1-2 detik)
+
+LANGKAH 2: KONFIGURASI DATABASE
+--------------------------------
+1. Buka file: config.php
+2. Sesuaikan konfigurasi (biasanya sudah benar):
+   - DB_HOST: localhost
+   - DB_USER: root
+   - DB_PASS: (kosong)
+   - DB_NAME: koperasi
+
+LANGKAH 3: LETAKKAN FILE
+------------------------
+1. Copy folder "testdashboard" ke:
+   - XAMPP Windows: C:\xampp\htdocs\
+   - XAMPP Mac: /Applications/XAMPP/xamppfiles/htdocs/
+   - Linux: /var/www/html/
+
+LANGKAH 4: AKSES APLIKASI
+-------------------------
+1. Buka browser
+2. Masuk ke: http://localhost/testdashboard/login.php
+3. Username: admin
+4. Password: admin123
+5. Klik LOGIN
+
+SELESAI! Aplikasi siap digunakan.
+
+================================================================================
+FITUR UTAMA APLIKASI
+================================================================================
+
+1. DASHBOARD
+   - Statistik total anggota
+   - Total simpanan seluruh anggota
+   - Total pinjaman aktif
+   - Total pinjaman yang sudah lunas
+
+2. DATA ANGGOTA
+   - Tambah anggota baru
+   - Edit data anggota
+   - Lihat daftar anggota aktif
+
+3. SIMPANAN
+   - Catat simpanan anggota
+   - Jenis: Pokok, Wajib, Sukarela
+   - Otomatis tercatat di laporan transaksi
+
+4. PINJAMAN
+   - Manajemen pinjaman (sedang dikembangkan)
+   - Target: versi lengkap v2
+
+5. LAPORAN
+   - Laporan keuangan bulanan
+   - Filter by bulan & tahun
+   - Ringkasan: simpanan, pinjaman, pendapatan, beban, saldo
+
+================================================================================
+STRUKTUR FOLDER
+================================================================================
+
+testdashboard/
+├── README.md                  (Dokumentasi lengkap)
+├── QUICKSTART.md             (Panduan setup cepat)
+├── config.php                (Konfigurasi database)
+├── login.php                 (Halaman login)
+├── dashboard.php             (Dashboard utama)
+├── anggota.php              (Manajemen anggota)
+├── simpanan.php             (Catat simpanan)
+├── pinjaman.php             (Manajemen pinjaman)
+├── laporan.php              (Laporan keuangan)
+├── api/
+│   ├── auth.php             (API login)
+│   ├── anggota.php          (API anggota)
+│   └── simpanan.php         (API simpanan)
+├── database/
+│   └── koperasi.sql         (Database schema)
+└── assets/
+    ├── css/
+    │   └── style.css        (Styling CSS)
+    └── js/
+        └── main.js          (JavaScript functions)
+
+================================================================================
+TABEL DATABASE
+================================================================================
+
+1. admin              - Data pengguna/admin sistem
+2. anggota           - Data anggota koperasi
+3. simpanan          - Catat simpanan anggota
+4. penarikan         - Permintaan penarikan
+5. pinjaman          - Data pinjaman anggota
+6. pembayaran_pinjaman - Catat pembayaran pinjaman
+7. transaksi         - Semua transaksi keuangan
+8. laporan_keuangan  - Ringkasan keuangan bulanan
+
+================================================================================
+DEFAULT LOGIN
+================================================================================
+
+Username: admin
+Password: admin123
+
+PENTING: Ubah password setelah login pertama kali!
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+ERROR: "Koneksi database gagal"
+SOLUSI:
+- Pastikan MySQL sudah running (start di XAMPP)
+- Cek config.php, pastikan DB_HOST/USER/PASS benar
+- Restart MySQL di XAMPP
+
+ERROR: "Table tidak ditemukan"
+SOLUSI:
+- Database belum di-import
+- Buka PHPMyAdmin, import database/koperasi.sql
+- Pastikan membaca pesan error dengan seksama
+
+ERROR: "Tidak bisa login"
+SOLUSI:
+- Username harus: admin (case sensitive)
+- Password harus: admin123
+- Pastikan cookies diaktifkan di browser
+- Clear browser cache/cookies
+
+ERROR: "Halaman blank atau 500"
+SOLUSI:
+- Cek error log PHP
+- Buka config.php, pastikan tidak ada syntax error
+- Pastikan permissions folder 755
+
+================================================================================
+KEAMANAN
+================================================================================
+
+UNTUK PRODUCTION:
+1. Ubah default password admin
+2. Ganti hash MD5 dengan bcrypt/password_hash
+3. Implementasikan HTTPS
+4. Gunakan prepared statements (sudah partially implemented)
+5. Set proper file permissions
+6. Backup database berkala
+
+CURRENT SECURITY:
+✓ Input sanitasi dengan mysqli_real_escape_string
+✓ Session checking pada setiap halaman
+✓ Password hashing (MD5 - upgrade untuk production)
+✓ Database transactions untuk data integrity
+
+================================================================================
+PENGGUNAAN SISTEM
+================================================================================
+
+WORKFLOW NORMAL:
+1. Login ke dashboard
+2. Tambah data anggota di menu "Data Anggota"
+3. Catat simpanan anggota di menu "Simpanan"
+4. Lihat laporan bulanan di menu "Laporan"
+5. Logout saat selesai
+
+NOMOR ANGGOTA FORMAT:
+Gunakan format: KOOP-001, KOOP-002, dst
+Atau sesuaikan dengan konvensi koperasi Anda
+
+SIMPANAN JENIS:
+- Pokok: Simpanan wajib saat bergabung
+- Wajib: Simpanan rutin setiap bulan
+- Sukarela: Simpanan tambahan sukarela
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. ✓ Setup database
+2. ✓ Konfigurasi PHP
+3. ✓ Letakkan file di htdocs
+4. ✓ Login ke aplikasi
+5. → Baca README.md untuk fitur lengkap
+6. → Mulai input data anggota
+7. → Catat simpanan rutin
+8. → Monitoring laporan bulanan
+
+================================================================================
+SUPPORT & INFORMASI LEBIH LANJUT
+================================================================================
+
+Dokumentasi lengkap: Baca README.md
+Setup cepat: Baca QUICKSTART.md
+Database info: PHPMyAdmin (localhost/phpmyadmin)
+
+Untuk informasi:
+- PHP: https://www.php.net/manual/
+- MySQL: https://dev.mysql.com/doc/
+- PHPMyAdmin: https://www.phpmyadmin.net/
+
+================================================================================
+VERSI & INFO
+================================================================================
+
+Sistem: Dashboard Koperasi v1.0
+Dibuat: 13 Mei 2026
+Status: Production Ready (fitur dasar)
+Fitur: Member, Savings, Reports
+
+Fitur dalam pengembangan (v2):
+- Manajemen pinjaman lengkap
+- Export PDF laporan
+- Export Excel
+- SMS notification
+- Multi-user dengan role berbeda
+
+================================================================================
+
+Terima kasih telah menggunakan Sistem Dashboard Koperasi!
+Semoga bermanfaat untuk mengelola koperasi Anda. 🎉
+
+================================================================================

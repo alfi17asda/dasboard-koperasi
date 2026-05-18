@@ -63,35 +63,38 @@ cek_login();
                     <input type="number" id="tahun" value="<?php echo date('Y'); ?>" min="2020">
                 </div>
                 
-                <button type="button" class="btn btn-primary">Lihat Laporan</button>
-                <button type="button" class="btn btn-success">Cetak PDF</button>
+                <button type="button" id="btnLihat" class="btn btn-primary">Lihat Laporan</button>
+                <button type="button" id="btnPDF" class="btn btn-success">Cetak PDF</button>
+                <button type="button" id="btnWord" class="btn btn-secondary">Export Word</button>
             </form>
         </div>
         
         <div class="table-container mt-4">
             <h3>Ringkasan Keuangan</h3>
-            <table>
-                <tr>
-                    <td><strong>Total Simpanan:</strong></td>
-                    <td>Rp 0</td>
-                </tr>
-                <tr>
-                    <td><strong>Total Pinjaman:</strong></td>
-                    <td>Rp 0</td>
-                </tr>
-                <tr>
-                    <td><strong>Total Pendapatan:</strong></td>
-                    <td>Rp 0</td>
-                </tr>
-                <tr>
-                    <td><strong>Total Beban:</strong></td>
-                    <td>Rp 0</td>
-                </tr>
-                <tr>
-                    <td><strong>Saldo Akhir:</strong></td>
-                    <td><strong>Rp 0</strong></td>
-                </tr>
-            </table>
+            <div id="reportContent">
+                <table>
+                    <tr>
+                        <td><strong>Total Simpanan:</strong></td>
+                        <td id="total_simpanan">Rp 0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total Pinjaman:</strong></td>
+                        <td id="total_pinjaman">Rp 0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total Pendapatan:</strong></td>
+                        <td id="total_pendapatan">Rp 0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total Beban:</strong></td>
+                        <td id="total_beban">Rp 0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Saldo Akhir:</strong></td>
+                        <td id="saldo_akhir"><strong>Rp 0</strong></td>
+                    </tr>
+                </table>
+            </div>
         </div>
     </div>
     

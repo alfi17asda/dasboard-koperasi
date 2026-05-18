@@ -215,4 +215,77 @@ document.addEventListener('DOMContentLoaded', function() {
     if (loginForm) {
         loginForm.addEventListener('submit', handleLogin);
     }
+
+    // Laporan page
+    const btnLihat = document.getElementById('btnLihat');
+    const btnPDF = document.getElementById('btnPDF');
+    const btnWord = document.getElementById('btnWord');
+
+    if (btnLihat) btnLihat.addEventListener('click', generateLaporan);
+    if (btnPDF) btnPDF.addEventListener('click', exportPDF);
+    if (btnWord) btnWord.addEventListener('click', exportWord);
 });
+
+// Generate laporan (ambil data dari API dan isi ke template)
+async function generateLaporan() {
+    const bulan = document.getElementById('bulan').value;
+    const tahun = document.getElementById('tahun').value;
+
+    // gunakan endpoint stats untuk total sederhana
+    const result = await fetchAPI('api/anggota.php?action=get_stats');
+
+    if (result.success) {
+        const stats = result.data;
+        document.getElementById('total_simpanan').textContent = formatRupiah(stats.total_simpanan || 0);
+        document.getElementById('total_pinjaman').textContent = formatRupiah(stats.total_pinjaman_aktif || 0);
+        // Pendapatan dan beban belum tersedia di API; tampilkan 0 untuk sekarang
+        document.getElementById('total_pendapatan').textContent = formatRupiah(0);
+        document.getElementById('total_beban').textContent = formatRupiah(0);
+
+        const saldo = (stats.total_simpanan || 0) - (stats.total_pinjaman_aktif || 0);
+        document.getElementById('saldo_akhir').innerHTML = '<strong>' + formatRupiah(saldo) + '</strong>';
+        showAlert('Laporan berhasil dimuat', 'success');
+    } else {
+        showAlert('Gagal memuat data laporan', 'danger');
+    }
+}
+
+// Export printable window for PDF (user can Save as PDF)
+function exportPDF() {
+    const content = document.getElementById('reportContent');
+    if (!content) return showAlert('Tidak ada laporan untuk dicetak', 'danger');
+
+    const win = window.open('', '_blank');
+    win.document.write('<html><head><title>Laporan Keuangan</title>');
+    win.document.write('<link rel="stylesheet" href="../assets/css/style.css">');
+    win.document.write('</head><body>');
+    win.document.write(content.outerHTML);
+    win.document.write('</body></html>');
+    win.document.close();
+    win.focus();
+    // delay untuk memastikan resources termuat
+    setTimeout(() => win.print(), 500);
+}
+
+// Export Word (.doc) by generating HTML blob
+function exportWord() {
+    const content = document.getElementById('reportContent');
+    if (!content) return showAlert('Tidak ada laporan untuk diekspor', 'danger');
+
+    const header = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">\n<head><meta charset="utf-8"><title>Laporan Keuangan</title></head><body>';
+    const footer = '</body></html>';
+    const sourceHTML = header + content.outerHTML + footer;
+
+    const blob = new Blob(['\ufeff', sourceHTML], {
+        type: 'application/msword'
+    });
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'laporan_keuangan.doc';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}

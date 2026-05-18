@@ -1,6 +1,13 @@
 <?php
 include '../config.php';
 
+// Jika endpoint dipanggil langsung via GET untuk logout, lakukan redirect ke login
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['action']) && $_GET['action'] === 'logout') {
+    session_destroy();
+    header('Location: ../login.php');
+    exit;
+}
+
 // Handle login
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $action = isset($_POST['action']) ? sanitize($_POST['action']) : '';

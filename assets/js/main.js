@@ -187,7 +187,25 @@ async function loadSimpanan() {
 // Logout
 function handleLogout() {
     if (confirm('Apakah Anda yakin ingin logout?')) {
-        window.location.href = 'api/auth.php?action=logout';
+        const formData = new FormData();
+        formData.append('action', 'logout');
+
+        fetch('api/auth.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                window.location.href = data.data && data.data.redirect ? data.data.redirect : 'login.php';
+            } else {
+                showAlert(data.message, 'danger');
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            showAlert('Gagal melakukan logout', 'danger');
+        });
     }
 }
 
